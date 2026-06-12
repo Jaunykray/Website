@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jan Kriss Möhlmann</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,200;0,300;1,200&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="nav-logo" id="nav-logo">Jan Kriss</a>
+    <ul class="nav-links">
+      <li><a href="#showreel" onclick="navigate('#showreel');return false;" class="active">Showroom</a></li>
+      <li><a href="#about" onclick="navigate('#about');return false;">About</a></li>
+      <li><a href="#projects" onclick="navigate('#projects');return false;">Clients &amp; Music Library<span class="nav-lock"> ⌠</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE 1: SHOWREEL -->
+  <div id="page-showreel" class="page active">
+
+    <section class="hero">
+      <div class="hero-video-wrap">
+        <iframe id="hero-iframe" src="" frameborder="0"
+          allow="autoplay; fullscreen; picture-in-picture"
+          title="Showroom"></iframe>
+      </div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="hero-eyebrow" id="hero-eyebrow"></p>
+        <h1 class="hero-headline" id="hero-headline"></h1>
+      </div>
+
+      <!-- Center mute button (auto-hide) -->
+      <div class="sound-center" id="sound-center">
+        <button class="mute-btn-center" id="mute-btn-center" aria-label="Sound ein/aus">
+          <svg id="icon-muted-c" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+          <svg id="icon-sound-c" width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </button>
+      </div>
+
+      <!-- Corner sound controls -->
+      <div class="sound-controls">
+        <button class="mute-btn" id="mute-btn" aria-label="Sound ein/aus">
+          <svg id="icon-muted" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/>
+          </svg>
+          <svg id="icon-sound" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="display:none">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>
+          </svg>
+        </button>
+        <div class="volume-wrap">
+          <input type="range" id="volume-slider" class="volume-slider" min="0" max="100" value="100" aria-label="Lautstärke">
+          <div class="volume-track"><div class="volume-fill" id="volume-fill" style="width:100%"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="ticker-wrap">
+      <div class="ticker">
+        <span>Film &nbsp;·&nbsp; Documentary &nbsp;·&nbsp; Advertising &nbsp;·&nbsp; Music &nbsp;·&nbsp; TV &nbsp;·&nbsp; Trailer &nbsp;·&nbsp; Games &nbsp;·&nbsp; Animation &nbsp;·&nbsp;</span>
+        <span>Film &nbsp;·&nbsp; Documentary &nbsp;·&nbsp; Advertising &nbsp;·&nbsp; Music &nbsp;·&nbsp; TV &nbsp;·&nbsp; Trailer &nbsp;·&nbsp; Games &nbsp;·&nbsp; Animation &nbsp;·&nbsp;</span>
+      </div>
+    </div>
+
+    <section class="section">
+      <div id="tracks-container"></div>
+    </section>
+
+    <!-- Scroll teaser + SoundCloud -->
+    <div class="sc-teaser-wrap" id="sc-teaser-wrap">
+
+      <!-- Background fade layer -->
+      <div id="sc-bg-fade" style="
+        position: sticky;
+        top: 0;
+        height: 0;
+        overflow: visible;
+        z-index: 0;
+      ">
+        <div id="sc-bg-layer" style="
+          position: absolute;
+          top: 0; left: 0; right: 0;
+          height: 100vh;
+          background: #fff;
+          opacity: 0;
+          pointer-events: none;
+          transition: opacity 0.05s linear;
+        "></div>
+      </div>
+
+      <!-- Step 1: "Do you wanna listen more?" -->
+      <div class="sc-teaser-block" id="sc-teaser-1">
+        <p class="sc-teaser-line">Do you wanna</p>
+        <p class="sc-teaser-line sc-teaser-line--accent">listen more?</p>
+      </div>
+
+      <!-- Step 2: "Here's a SoundCloud player" -->
+      <div class="sc-teaser-block" id="sc-teaser-2">
+        <p class="sc-teaser-line">Here's a</p>
+        <p class="sc-teaser-line sc-teaser-line--accent" style="color:#555;">SoundCloud player</p>
+      </div>
+
+      <!-- Player -->
+      <section class="sc-section" id="sc-player-section">
+        <div class="sc-header">
+          <div class="sc-header-left">
+            <span class="sc-label">Full Production Library</span>
+            <span class="sc-sublabel">via SoundCloud</span>
+          </div>
+          <a href="https://soundcloud.com/janmoehlmann/sets/examples-of-productions-jan/s-pux4pSPmZVD"
+             target="_blank" rel="noopener" class="sc-external">
+            Open on SoundCloud
+            <svg width="10" height="10" viewBox="0 0 10 10" fill="none" stroke="currentColor" stroke-width="1.2">
+              <path d="M2 8L8 2M8 2H4M8 2V6"/>
+            </svg>
+          </a>
+        </div>
+        <div class="sc-player-wrap">
+          <iframe width="100%" height="450" scrolling="no" frameborder="no" allow="autoplay; encrypted-media"
+            src="https://w.soundcloud.com/player/?url=https%3A//api.soundcloud.com/playlists/soundcloud%3Aplaylists%3A1808964751%3Fsecret_token%3Ds-pux4pSPmZVD&color=%23dddddd&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false">
+          </iframe>
+          <div class="sc-overlay-top"></div>
+          <div class="sc-overlay-bottom"></div>
+        </div>
+      </section>
+
+    </div>
+
+  </div>
+
+  <!-- PAGE 2: ABOUT -->
+  <div id="page-about" class="page">
+    <div class="about-wrap">
+      <div class="about-header">
+        <h1 class="about-name" id="about-name"></h1>
+        <div>
+          <p class="about-tagline" id="about-tagline"></p>
+          <p class="about-bio" id="about-bio-short"></p>
+          <p class="about-bio" id="about-bio-long"></p>
+          <div class="about-credits" id="about-credits"></div>
+          <div class="about-links" id="about-links"></div>
+        </div>
+      </div>
+      <div class="about-images" id="about-images"></div>
+    </div>
+  </div>
+
+  <!-- PAGE 3: CLIENTS & PROJECTS -->
+  <div id="page-projects" class="page">
+    <div class="projects-gate" id="projects-gate">
+      <div class="gate-box">
+        <h2 class="gate-title">Clients &amp; Music Library</h2>
+        <p class="gate-sub">Private access only</p>
+        <form id="gate-form">
+          <input type="password" id="gate-input" class="gate-input"
+            placeholder="PASSWORD" autocomplete="off" spellcheck="false">
+          <button type="submit" class="gate-btn">Enter</button>
+        </form>
+      </div>
+    </div>
+    <div class="projects-content" id="projects-content">
+      <div class="section-header" style="padding-left:40px; margin-bottom:0;">
+        <span class="section-label">Clients &amp; Music Library</span>
+      </div>
+      <div class="projects-grid" id="projects-grid"></div>
+    </div>
+  </div>
+
+  <div id="player-bar"></div>
+  <script src="js/main.js"></script>
+</body>
+</html>

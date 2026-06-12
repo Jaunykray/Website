@@ -1,0 +1,85 @@
+{
+  "artist": {
+    "name": "Jan Kriss Möhlmann",
+    "tagline": "Composer · Sound Designer · Storyteller",
+    "email": "mail@jankriss.com",
+    "instagram": "https://www.instagram.com/jan_kriss_",
+    "imdb": "https://www.imdb.com/de/name/nm16361499/"
+  },
+
+  "showreel": {
+    "videoUrl": "https://www.youtube.com/embed/g03u1om_A8w",
+    "headline": "Keep it Real",
+    "subline": "Film · Documentary · Advertising · Music"
+  },
+
+  "tracks": [
+    {
+      "title": "Don't Know",
+      "genre": "Orchestral Chamber Pop",
+      "year": "2025",
+      "client": "from: Liebe Ist Kein Rummel",
+      "audioFile": "audio/general/Dont Know Website.mp3",
+      "coverImage": "images/covers/LiebeIstKeinRummel.jpg",
+      "previewStart": 1,
+      "category": "film"
+    },
+    {
+      "title": "Track Titel 2",
+      "genre": "Ambient",
+      "year": "2023",
+      "client": "Auftraggeber",
+      "audioFile": "audio/general/track2.mp3",
+      "coverImage": "images/covers/track2.jpg",
+      "previewStart": 15,
+      "category": "general"
+    },
+    {
+      "title": "Dance Choreo",
+      "genre": "Experimental",
+      "year": "2026",
+      "client": "Oleksandra Zelenska",
+      "videoFile": "video/film/Choreo Final Website.mp4",
+      "previewStart": 0,
+      "category": "film"
+    },
+    {
+      "title": "Film Projekt 2",
+      "genre": "Documentary",
+      "year": "2023",
+      "client": "Auftraggeber",
+      "videoFile": "video/film/film2.mp4",
+      "previewStart": 0,
+      "category": "film"
+    }
+  ],
+
+  "about": {
+    "bioShort": "Kurze Beschreibung – 1-2 Sätze für den Header.",
+    "bioLong": "Ausführlichere Bio. Mehrere Sätze über deine Arbeit, Philosophie und Erfahrung.",
+    "credits": [
+      { "label": "Film", "value": "Filmtitel, Regisseur" },
+      { "label": "Dokumentation", "value": "Titel, Sender" },
+      { "label": "Werbung", "value": "Marke, Agentur" }
+    ],
+    "images": [
+      { "file": "images/about/foto1.jpg", "caption": "" },
+      { "file": "images/about/foto2.jpg", "caption": "" },
+      { "file": "images/about/foto3.jpg", "caption": "" }
+    ]
+  },
+
+  "projects": {
+    "password": "DEIN_PASSWORT",
+    "items": [
+      {
+        "title": "Projektname",
+        "client": "Auftraggeber",
+        "year": "2024",
+        "description": "Kurze Projektbeschreibung.",
+        "clipUrl": "https://www.youtube.com/embed/CLIP_ID",
+        "fullUrl": "https://www.youtube.com/embed/FULL_ID"
+      }
+    ]
+  }
+}
